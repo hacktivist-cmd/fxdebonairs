@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | FX DEBONAIR – Institutional Trading Desk</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <!-- EmailJS (optional, ready for integration) -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        syne: ['Syne', 'sans-serif'],
+                    },
+                    colors: { brand: { purple: '#B99D3A', gold: '#B99D3A', darkPurple: '#1A1A1A', dark: '#0E0E0E', darker: '#050505', accent: '#E4C76A', indigo: '#D4B56C' } }
+                }
+            }
+        }
+    </script>
+    <style>
+                        .glass-nav {
+            background: rgba(18,18,18,0.92);
+            backdrop-filter: blur(24px);
+            border-bottom: 1px solid rgba(212,181,104,0.18);
+        }
+        .logo-badge {
+            background: linear-gradient(135deg, rgba(189,155,62,0.95), rgba(229,196,106,0.92));
+            box-shadow: 0 18px 38px rgba(229,196,106,0.18);
+            width: 3rem;
+            height: 3rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 1rem;
+        }
+        .brand-logo {
+            display: block;
+            font-family: 'Playfair Display', 'Syne', 'Plus Jakarta Sans', sans-serif;
+            letter-spacing: 0.12em;
+            font-size: 1rem;
+            line-height: 1.05;
+        }
+        .brand-image {
+            height: 3rem;
+            width: 3rem;
+            border-radius: 1rem;
+            object-fit: cover;
+            display: inline-block;
+        }
+        .brand-tagline {
+            display: block;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.67rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #E4C76A;
+            margin-top: 0.12rem;
+        }
+        .glass-card { background: rgba(20, 8, 39, 0.35); backdrop-filter: blur(16px); border: 1px solid rgba(139, 92, 246, 0.08); transition: all 0.3s ease; }
+        .glass-card:hover { border-color: rgba(192,132,252,0.4); transform: translateY(-2px); }
+        .grid-bg {
+            background-image: linear-gradient(rgba(139, 92, 246, 0.02) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(139, 92, 246, 0.02) 1px, transparent 1px);
+            background-size: 55px 55px;
+        }
+        .input-focus:focus { border-color: #C084FC; outline: none; box-shadow: 0 0 0 2px rgba(192,132,252,0.2); }
+        .hover-lift { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+        .hover-lift:hover { transform: translateY(-3px); box-shadow: 0 20px 25px -12px rgba(139,92,246,0.2); }
+    </style>
+</head>
+<body class="bg-brand-darker text-gray-200 font-sans antialiased">
+
+    <!-- ==================== NAVBAR (identical to other pages) ==================== -->
+    <nav class="fixed top-0 left-0 w-full z-50 glass-nav py-5">
+        <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3">
+                    <img src="logo.png" alt="FX DEBONAIR logo" class="h-12 w-12 rounded-2xl object-cover border border-white/10 shadow-lg" />
+                    <div class="leading-tight">
+                        <span class="brand-logo">FX DEBONAIR</span>
+                        <span class="brand-tagline">The Gentleman of Wall Street</span>
+                    </div>
+                </a>
+            <div class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                <a href="index.html" class="text-gray-400 hover:text-white transition">Home</a>
+                <a href="services.html" class="text-gray-400 hover:text-white transition">Services</a>
+                <a href="about.html" class="text-gray-400 hover:text-white transition">About</a>
+                <a href="contact.html" class="text-white transition border-b border-brand-gold pb-1">Contact</a>
+            </div>
+            <div class="hidden md:flex items-center gap-4">
+                <div id="user-status" class="hidden items-center gap-3">
+                    <span id="user-email-display" class="text-xs text-brand-gold"></span>
+                    <button onclick="handleLogout()" class="text-xs text-red-400 border border-red-500/20 px-3 py-1.5 rounded-lg bg-red-950/10">Logout</button>
+                </div>
+                <button id="login-btn" onclick="openAuthModal()" class="px-4 py-2 rounded-xl bg-brand-gold text-white text-xs font-bold uppercase tracking-wider shadow-lg shadow-amber-500/20 hover:scale-105 transition">Join / Login</button>
+            </div>
+            <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-gray-400 hover:text-white focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-brand-dark/95 backdrop-blur-xl border-b border-slate-950/40 py-6 px-6 flex flex-col space-y-4 shadow-2xl">
+            <a href="index.html" onclick="toggleMobileMenu()" class="text-gray-300 hover:text-white py-2 border-b border-slate-950/10">Home</a>
+            <a href="services.html" onclick="toggleMobileMenu()" class="text-gray-300 hover:text-white py-2 border-b border-slate-950/10">Services</a>
+            <a href="about.html" onclick="toggleMobileMenu()" class="text-gray-300 hover:text-white py-2 border-b border-slate-950/10">About</a>
+            <a href="contact.html" onclick="toggleMobileMenu()" class="text-white py-2 border-b border-slate-950/10">Contact</a>
+            <button onclick="toggleMobileMenu(); openAuthModal()" class="w-full py-3 rounded-xl bg-brand-gold text-white text-sm font-bold">Join / Login</button>
+        </div>
+    </nav>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="pt-36 pb-20 grid-bg relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-brand-gold/10 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-brand-gold/5 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+            <span class="text-brand-gold font-bold tracking-widest text-xs uppercase bg-amber-500/10 px-3 py-1 rounded-full">Global Desk</span>
+            <h1 class="text-5xl md:text-7xl font-black font-syne text-white mt-6 mb-6 uppercase tracking-tight">Contact Our Desk</h1>
+            <p class="text-gray-400 text-lg max-w-2xl mx-auto leading-relaxed">Connect with our institutional support team for trading inquiries, partnership opportunities, or technical assistance.</p>
+        </div>
+    </section>
+
+    <!-- ==================== MAIN CONTACT SECTION ==================== -->
+    <section class="py-16">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-3 gap-10">
+                <!-- Left: Contact Information Cards -->
+                <div class="space-y-8">
+                    <!-- Direct Contact Card -->
+                    <div class="glass-card p-7 rounded-3xl hover-lift">
+                        <div class="w-14 h-14 rounded-2xl bg-brand-gold/20 flex items-center justify-center mb-5">
+                            <svg class="w-7 h-7 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold font-syne text-white mb-2">Direct Line</h3>
+                        <p class="text-gray-400 text-sm mb-4">Trading desk & support available 24/5 during market hours.</p>
+                        <a href="tel:+2349068833718" class="text-2xl font-bold text-brand-gold hover:text-white transition">+234-906-883-3718</a>
+                        <div class="mt-4 pt-4 border-t border-slate-950/30">
+                            <p class="text-gray-500 text-xs">WhatsApp Business (preferred for quick replies)</p>
+                            <a href="https://wa.me/2349068833718" class="text-brand-gold hover:text-white text-sm">+234-906-883-3718</a>
+                        </div>
+                    </div>
+
+                    <!-- Email & Address Card -->
+                    <div class="glass-card p-7 rounded-3xl hover-lift">
+                        <div class="w-14 h-14 rounded-2xl bg-brand-gold/20 flex items-center justify-center mb-5">
+                            <svg class="w-7 h-7 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold font-syne text-white mb-2">Email Correspondence</h3>
+                        <p class="text-gray-400 text-sm mb-2">General inquiries:</p>
+                        <a href="mailto:fxdebonair@gmail.com" class="text-brand-gold hover:text-white font-medium">fxdebonair@gmail.com</a>
+                        <p class="text-gray-400 text-sm mt-4">Support & technical:</p>
+                        <a href="mailto:support@fxdebonair.com" class="text-brand-gold hover:text-white font-medium">support@fxdebonair.com</a>
+                        <p class="text-gray-400 text-sm mt-2">Tech support:</p>
+                        <a href="mailto:fxdebonairtechsupport@gmail.com" class="text-brand-gold hover:text-white font-medium">fxdebonairtechsupport@gmail.com</a>
+                        <div class="mt-5 pt-4 border-t border-slate-950/30">
+                            <p class="text-gray-500 text-xs flex items-center gap-2"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>Headquarters:</p>
+                            <p class="text-gray-400 text-sm">111 Wall Street, 22nd Floor<br>New York, NY 10005, USA</p>
+                        </div>
+                    </div>
+
+                    <!-- Business Hours Card -->
+                    <div class="glass-card p-7 rounded-3xl hover-lift">
+                        <div class="w-14 h-14 rounded-2xl bg-brand-gold/20 flex items-center justify-center mb-5">
+                            <svg class="w-7 h-7 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold font-syne text-white mb-2">Business Hours</h3>
+                        <div class="space-y-2 text-gray-300 text-sm">
+                            <div class="flex justify-between"><span>Monday - Friday:</span><span class="text-brand-gold">8:00 AM - 9:00 PM (EST)</span></div>
+                            <div class="flex justify-between"><span>Saturday (Trading Prep):</span><span class="text-brand-gold">10:00 AM - 4:00 PM (EST)</span></div>
+                            <div class="flex justify-between"><span>Sunday (Market Analysis):</span><span class="text-brand-gold">Closed</span></div>
+                        </div>
+                        <p class="text-gray-500 text-xs mt-4">* Support tickets are answered within 4 hours during weekdays.</p>
+                    </div>
+
+                    <!-- Social Links -->
+                    <div class="glass-card p-7 rounded-3xl">
+                        <h3 class="text-xl font-bold font-syne text-white mb-4">Follow the Desk</h3>
+                        <div class="flex gap-4">
+                            <a href="#" class="w-11 h-11 rounded-xl bg-slate-950/20 flex items-center justify-center hover:bg-brand-gold transition group"><svg class="w-5 h-5 text-gray-400 group-hover:text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
+                            <a href="#" class="w-11 h-11 rounded-xl bg-slate-950/20 flex items-center justify-center hover:bg-brand-gold transition group"><svg class="w-5 h-5 text-gray-400 group-hover:text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg></a>
+                            <a href="#" class="w-11 h-11 rounded-xl bg-slate-950/20 flex items-center justify-center hover:bg-brand-gold transition group"><svg class="w-5 h-5 text-gray-400 group-hover:text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204 013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069z"/></svg></a>
+                            <a href="#" class="w-11 h-11 rounded-xl bg-slate-950/20 flex items-center justify-center hover:bg-brand-gold transition group"><svg class="w-5 h-5 text-gray-400 group-hover:text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M22.162 5.656a8.384 8.384 0 01-2.402.658A4.196 4.196 0 0021.6 4c-.82.488-1.719.83-2.656 1.015a4.182 4.182 0 00-7.126 3.814 11.874 11.874 0 01-8.62-4.37 4.168 4.168 0 00-.566 2.103c0 1.45.738 2.731 1.86 3.48a4.168 4.168 0 01-1.894-.523v.052a4.185 4.185 0 003.355 4.101 4.21 4.21 0 01-1.89.072A4.185 4.185 0 007.97 16.65a8.394 8.394 0 01-6.191 1.732 11.83 11.83 0 006.41 1.88c7.693 0 11.9-6.373 11.9-11.9 0-.18-.005-.362-.013-.54a8.496 8.496 0 002.087-2.165z"/></svg></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Professional Contact Form -->
+                <div class="lg:col-span-2">
+                    <div class="glass-card p-8 md:p-10 rounded-3xl">
+                        <div class="mb-8">
+                            <span class="text-brand-gold font-bold tracking-widest text-xs uppercase">Request Assistance</span>
+                            <h2 class="text-3xl md:text-4xl font-black font-syne text-white mt-2">Send a Direct Message</h2>
+                            <p class="text-gray-400 text-sm mt-2">Fill out the form below and a dedicated account executive will respond within 24 hours.</p>
+                        </div>
+                        <form id="contact-form" class="space-y-6">
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-xs font-bold text-amber-200 uppercase tracking-wider mb-2">Full name *</label>
+                                    <input type="text" id="contact-name" required class="w-full px-5 py-3.5 rounded-xl bg-gray-950 border border-slate-950/40 focus:border-brand-gold focus:outline-none text-white transition input-focus">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-amber-200 uppercase tracking-wider mb-2">Email address *</label>
+                                    <input type="email" id="contact-email" required class="w-full px-5 py-3.5 rounded-xl bg-gray-950 border border-slate-950/40 focus:border-brand-gold focus:outline-none text-white transition input-focus">
+                                </div>
+                            </div>
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-xs font-bold text-amber-200 uppercase tracking-wider mb-2">Phone number</label>
+                                    <input type="tel" id="contact-phone" class="w-full px-5 py-3.5 rounded-xl bg-gray-950 border border-slate-950/40 focus:border-brand-gold focus:outline-none text-white transition input-focus">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-amber-200 uppercase tracking-wider mb-2">Subject *</label>
+                                    <input type="text" id="contact-subject" required class="w-full px-5 py-3.5 rounded-xl bg-gray-950 border border-slate-950/40 focus:border-brand-gold focus:outline-none text-white transition input-focus">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-amber-200 uppercase tracking-wider mb-2">Message *</label>
+                                <textarea id="contact-message" rows="5" required class="w-full px-5 py-3.5 rounded-xl bg-gray-950 border border-slate-950/40 focus:border-brand-gold focus:outline-none text-white transition input-focus"></textarea>
+                            </div>
+                            <div class="flex items-start gap-3 pt-2">
+                                <input type="checkbox" id="contact-consent" required class="mt-1 w-4 h-4 rounded border-slate-950/40 bg-gray-950 text-brand-gold focus:ring-brand-gold">
+                                <label for="contact-consent" class="text-xs text-gray-500">I agree to receive follow-up communications regarding my inquiry. Privacy policy applies.</label>
+                            </div>
+                            <button type="submit" class="w-full md:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-brand-gold to-brand-gold hover:from-brand-accent hover:to-brand-gold text-white font-bold transition shadow-lg shadow-amber-500/20 hover:scale-[1.02] flex items-center justify-center gap-2">
+                                Send Message
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                            </button>
+                            <div id="form-status" class="text-sm text-center hidden mt-4"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MAP & OFFICE LOCATION ==================== -->
+    <section class="py-12">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="glass-card p-2 rounded-3xl overflow-hidden">
+                <div class="relative w-full h-96 bg-brand-dark/50 rounded-2xl flex items-center justify-center border border-slate-950/20">
+                    <!-- Interactive map placeholder (can be replaced with actual Google Maps iframe) -->
+                    <div class="text-center">
+                        <svg class="w-16 h-16 mx-auto text-brand-gold/40 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                        <p class="text-white font-medium">111 Wall Street, Financial District, New York</p>
+                        <p class="text-gray-500 text-sm mt-2">Global headquarters — Institutional trading desk accessible by appointment.</p>
+                        <a href="https://maps.google.com/?q=111+Wall+Street+New+York" target="_blank" class="inline-block mt-4 text-brand-gold text-sm hover:underline">View on Google Maps →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-gray-950 border-t border-slate-950/10 pt-16 pb-12 mt-12">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 mb-12">
+                <div class="md:col-span-5 space-y-4">
+                    <span class="font-syne font-extrabold tracking-wider text-xl text-white">FX DEBONAIR</span>
+                    <p class="text-gray-500 text-sm max-w-md leading-relaxed">A proprietary trading community built to equip serious market participants with elite system tools, dynamic risk algorithms, and deep liquidity pool architecture.</p>
+                    <div class="flex items-center gap-3">
+                        <a href="#" class="w-9 h-9 rounded-lg bg-slate-950/10 border border-slate-950/20 hover:bg-brand-gold hover:text-white text-gray-400 flex items-center justify-center transition"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5z"/></svg></a>
+                        <a href="#" class="w-9 h-9 rounded-lg bg-slate-950/10 border border-slate-950/20 hover:bg-brand-gold hover:text-white text-gray-400 flex items-center justify-center transition"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985z"/></svg></a>
+                        <a href="#" class="w-9 h-9 rounded-lg bg-slate-950/10 border border-slate-950/20 hover:bg-brand-gold hover:text-white text-gray-400 flex items-center justify-center transition"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204 013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919z"/></svg></a>
+                    </div>
+                </div>
+                <div class="md:col-span-3 space-y-3"><h4 class="text-sm font-bold text-white uppercase tracking-wider font-syne">Quick Links</h4><ul class="space-y-2 text-sm text-gray-500"><li><a href="index.html" class="hover:text-brand-gold transition">Home</a></li><li><a href="services.html" class="hover:text-brand-gold transition">Services</a></li><li><a href="about.html" class="hover:text-brand-gold transition">About Us</a></li><li><a href="contact.html" class="hover:text-brand-gold transition">Contact</a></li></ul></div>
+                <div class="md:col-span-4 space-y-3"><h4 class="text-sm font-bold text-white uppercase tracking-wider font-syne">Contact Info</h4><ul class="space-y-2 text-sm text-gray-400"><li class="flex items-center gap-2"><svg class="w-4 h-4 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg><a href="tel:+2349068833718" class="hover:text-brand-gold transition">+234-906-883-3718</a></li><li class="flex items-center gap-2"><svg class="w-4 h-4 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg><a href="mailto:fxdebonair@gmail.com" class="hover:text-brand-gold transition">fxdebonair@gmail.com</a></li><li class="flex items-center gap-2"><svg class="w-4 h-4 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg><a href="mailto:fxdebonairtechsupport@gmail.com" class="hover:text-brand-gold transition">fxdebonairtechsupport@gmail.com</a></li><li class="flex items-start gap-2"><svg class="w-4 h-4 text-brand-gold mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg><span class="text-xs text-gray-500">Global Services</span></li></ul></div>
+            </div>
+            <div class="border-t border-slate-950/15 pt-8 flex flex-col sm:flex-row items-center justify-between text-[10px] text-gray-600 gap-3"><div>© 2024 FX DEBONAIR$. All Rights Reserved. | <span class="text-gray-500">Risk Disclaimer: Trading involves substantial risk of loss and is not suitable for all investors.</span></div><div class="flex gap-4"><a href="privacy-policy.html" class="hover:text-brand-gold">Privacy Policy</a><a href="terms-of-service.html" class="hover:text-brand-gold">Terms of Service</a></div></div>
+        </div>
+    </footer>
+
+    <!-- ==================== AUTH MODAL (same as landing page) ==================== -->
+    <div id="auth-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md hidden opacity-0 transition-opacity duration-300 overflow-y-auto">
+        <div class="glass-card max-w-2xl w-full rounded-2xl p-8 relative shadow-2xl border-slate-950/50 my-8">
+            <button onclick="closeAuthModal()" class="absolute top-4 right-4 h-8 w-8 rounded-full hover:bg-slate-950/30 text-gray-400 hover:text-white"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button>
+            <div class="text-center mb-6"><div class="flex justify-center mb-3"><div class="h-12 w-12 rounded-xl bg-gradient-to-tr from-brand-gold to-brand-gold flex items-center justify-center font-bold text-white shadow-lg"><span class="font-syne text-xl">FX</span></div></div><h3 class="text-2xl font-black font-syne text-white uppercase">Join the 10%</h3><p class="text-xs text-gray-500 mt-1">Authenticate your membership access to the proprietary pipeline</p></div>
+            <div class="grid grid-cols-2 gap-2 mb-6 p-1 bg-gray-950 border border-slate-950/40 rounded-xl"><button id="modal-auth-tab-signup" class="py-2.5 rounded-lg text-xs font-extrabold uppercase transition-all bg-brand-gold text-white">Sign Up</button><button id="modal-auth-tab-login" class="py-2.5 rounded-lg text-xs font-extrabold uppercase transition-all text-gray-400">Login</button></div>
+            <div id="modal-auth-error" class="hidden mb-4 p-3 rounded-lg bg-red-950/40 border border-red-900/40 text-red-300 text-xs text-center"></div>
+            <form onsubmit="handleModalAuthSubmit(event)" id="modal-auth-form" class="space-y-4">
+                <div id="modal-signup-fields" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div><label class="block text-[10px] font-bold tracking-wider text-amber-200/80 uppercase mb-1.5">Full Name</label><input type="text" id="modal-auth-name" placeholder="John Doe" class="w-full px-4 py-3 rounded-xl bg-gray-950 border border-slate-950/40 focus:border-brand-gold focus:outline-none text-white text-sm"></div>
+                    <div><label class="block text-[10px] font-bold tracking-wider text-amber-200/80 uppercase mb-1.5">Phone Number</label><input type="tel" id="modal-auth-phone" placeholder="+1 (555) 000-0000" class="w-full px-4 py-3 rounded-xl bg-gray-950 border border-slate-950/40 focus:border-brand-gold focus:outline-none text-white text-sm"></div>
+                    <div class="md:col-span-2"><label class="block text-[10px] font-bold tracking-wider text-amber-200/80 uppercase mb-1.5">Residential Address</label><input type="text" id="modal-auth-address" placeholder="123 Financial District Way" class="w-full px-4 py-3 rounded-xl bg-gray-950 border border-slate-950/40 focus:border-brand-gold focus:outline-none text-white text-sm"></div>
+                    <div><label class="block text-[10px] font-bold tracking-wider text-amber-200/80 uppercase mb-1.5">Postal Code</label><input type="text" id="modal-auth-postal" placeholder="10001" class="w-full px-4 py-3 rounded-xl bg-gray-950 border border-slate-950/40 focus:border-brand-gold focus:outline-none text-white text-sm"></div>
+                    <div><label class="block text-[10px] font-bold tracking-wider text-amber-200/80 uppercase mb-1.5">Country</label><input type="text" id="modal-auth-country" placeholder="United States" class="w-full px-4 py-3 rounded-xl bg-gray-950 border border-slate-950/40 focus:border-brand-gold focus:outline-none text-white text-sm"></div>
+                </div>
+                <div><label class="block text-[10px] font-bold tracking-wider text-amber-200/80 uppercase mb-1.5">Email address</label><input type="email" id="modal-auth-email" required placeholder="name@domain.com" class="w-full px-4 py-3 rounded-xl bg-gray-950 border border-slate-950/40 focus:border-brand-gold focus:outline-none text-white text-sm"></div>
+                <div><label class="block text-[10px] font-bold tracking-wider text-amber-200/80 uppercase mb-1.5">Password</label><input type="password" id="modal-auth-password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl bg-gray-950 border border-slate-950/40 focus:border-brand-gold focus:outline-none text-white text-sm"></div>
+                <button type="submit" id="modal-auth-submit" class="w-full py-4 rounded-xl bg-brand-gold hover:bg-brand-gold text-white text-xs font-bold tracking-wider uppercase shadow-lg">Create Premium Account</button>
+            </form>
+            <div class="relative flex py-4 items-center"><div class="flex-grow border-t border-slate-950/20"></div><span class="flex-shrink mx-4 text-[9px] text-gray-500 uppercase tracking-widest">or connect</span><div class="flex-grow border-t border-slate-950/20"></div></div>
+            <button onclick="handleModalGoogleSignIn()" class="w-full py-3.5 rounded-xl border border-slate-950/30 hover:border-brand-gold/60 text-gray-200 text-xs font-bold uppercase flex items-center justify-center gap-3 transition-all bg-gray-950/60 hover:bg-brand-gold/20 mb-3"><svg class="w-5 h-5" viewBox="0 0 24 24"><path fill="currentColor" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="currentColor" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="currentColor" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="currentColor" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>Sign in with Google</button>
+            <button onclick="handleModalAnonymousAuth()" class="w-full py-3.5 rounded-xl border border-slate-950/30 hover:border-brand-gold/40 text-gray-300 text-xs font-bold uppercase flex items-center justify-center gap-2 transition-all bg-gray-950/50"><svg class="w-4 h-4 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-2-2m0 0l2-2m-2 2h8m-9 4h10a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>Instant Anonymous Gate Pass</button>
+        </div>
+    </div>
+
+    <!-- ==================== FIREBASE & FORM SCRIPT ==================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-app.js";
+        import { getAuth, signInAnonymously, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-auth.js";
+        import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-firestore.js";
+        const firebaseConfig = {
+            apiKey: "AIzaSyBZN7S-MDH2jPHZ8TEPxCHjksTZBxgayQI",
+            authDomain: "fxdebonair-cdcd2.firebaseapp.com",
+            projectId: "fxdebonair-cdcd2",
+            storageBucket: "fxdebonair-cdcd2.firebasestorage.app",
+            messagingSenderId: "870743924813",
+            appId: "1:870743924813:web:b2380ad7b735420bf43c04"
+        };
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        let currentUser = null;
+        const userStatusDiv = document.getElementById('user-status');
+        const userEmailSpan = document.getElementById('user-email-display');
+        const loginBtn = document.getElementById('login-btn');
+        onAuthStateChanged(auth, (user) => {
+            currentUser = user;
+            if (user) {
+                userStatusDiv.classList.remove('hidden'); userStatusDiv.classList.add('flex');
+                loginBtn.classList.add('hidden');
+                const email = user.email || (user.isAnonymous ? 'Anonymous' : user.uid.substring(0,8));
+                userEmailSpan.innerText = email;
+            } else {
+                userStatusDiv.classList.add('hidden'); userStatusDiv.classList.remove('flex');
+                loginBtn.classList.remove('hidden');
+                currentUser = null;
+            }
+        });
+        window.handleLogout = async () => { await signOut(auth); closeAuthModal(); };
+        const authModal = document.getElementById('auth-modal');
+        const signupTab = document.getElementById('modal-auth-tab-signup');
+        const loginTab = document.getElementById('modal-auth-tab-login');
+        const signupFieldsDiv = document.getElementById('modal-signup-fields');
+        const authSubmitBtn = document.getElementById('modal-auth-submit');
+        let authMode = 'signup';
+        signupTab.addEventListener('click', () => { authMode = 'signup'; signupFieldsDiv.classList.remove('hidden'); signupTab.classList.add('bg-brand-gold','text-white'); signupTab.classList.remove('text-gray-400'); loginTab.classList.remove('bg-brand-gold','text-white'); loginTab.classList.add('text-gray-400'); authSubmitBtn.innerText = 'Create Premium Account'; });
+        loginTab.addEventListener('click', () => { authMode = 'login'; signupFieldsDiv.classList.add('hidden'); loginTab.classList.add('bg-brand-gold','text-white'); loginTab.classList.remove('text-gray-400'); signupTab.classList.remove('bg-brand-gold','text-white'); signupTab.classList.add('text-gray-400'); authSubmitBtn.innerText = 'Sign In Credentials'; });
+        window.openAuthModal = () => { authModal.classList.remove('hidden'); setTimeout(() => authModal.classList.remove('opacity-0'), 10); };
+        window.closeAuthModal = () => { authModal.classList.add('opacity-0'); setTimeout(() => authModal.classList.add('hidden'), 300); };
+        window.handleModalAuthSubmit = async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('modal-auth-email').value;
+            const password = document.getElementById('modal-auth-password').value;
+            const errorBanner = document.getElementById('modal-auth-error');
+            errorBanner.classList.add('hidden');
+            try {
+                if (authMode === 'signup') {
+                    const userCred = await createUserWithEmailAndPassword(auth, email, password);
+                    const user = userCred.user;
+                    const vitalDocRef = doc(db, 'artifacts', 'fxdebonair_main', 'users', user.uid, 'profile', 'vital_info');
+                    await setDoc(vitalDocRef, { uid: user.uid, email: user.email, fullName: document.getElementById('modal-auth-name').value || 'Anonymous', phone: document.getElementById('modal-auth-phone').value || '', address: document.getElementById('modal-auth-address').value || '', postalCode: document.getElementById('modal-auth-postal').value || '', country: document.getElementById('modal-auth-country').value || '', registeredAt: new Date().toISOString() }, { merge: true });
+                } else { await signInWithEmailAndPassword(auth, email, password); }
+                closeAuthModal();
+            } catch (err) { errorBanner.innerText = err.message; errorBanner.classList.remove('hidden'); }
+        };
+        window.handleModalGoogleSignIn = async () => { try { await signInWithPopup(auth, new GoogleAuthProvider()); closeAuthModal(); } catch (err) { document.getElementById('modal-auth-error').innerText = err.message; } };
+        window.handleModalAnonymousAuth = async () => { try { await signInAnonymously(auth); closeAuthModal(); } catch (err) { document.getElementById('modal-auth-error').innerText = err.message; } };
+
+        const EMAILJS_PUBLIC_KEY = "5C4ElJnN5XEIIInM8"; // EmailJS public key
+        const EMAILJS_SERVICE_ID = "service_kubaqff"; // Gmail service ID
+        const EMAILJS_TEMPLATE_ID = "template_827vw5h"; // Contact Us template ID
+
+        if (EMAILJS_PUBLIC_KEY !== "YOUR_PUBLIC_KEY") {
+            emailjs.init(EMAILJS_PUBLIC_KEY);
+        }
+
+        const contactForm = document.getElementById('contact-form');
+        const statusDiv = document.getElementById('form-status');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            statusDiv.classList.remove('hidden');
+            statusDiv.innerHTML = '<div class="bg-brand-gold/20 p-3 rounded-xl text-brand-gold text-sm animate-pulse">Sending your message to the institutional desk ...</div>';
+
+            if (window.location.protocol === 'file:') {
+                statusDiv.innerHTML = '<div class="bg-red-500/10 border border-red-500/30 p-3 rounded-xl text-red-400 text-sm">⚠️ EmailJS requires a local or deployed server. Please serve this page via http://localhost or deploy it first.</div>';
+                return;
+            }
+
+            const name = document.getElementById('contact-name').value.trim();
+            const email = document.getElementById('contact-email').value.trim();
+            const phone = document.getElementById('contact-phone').value.trim() || 'N/A';
+            const subject = document.getElementById('contact-subject').value.trim();
+            const message = document.getElementById('contact-message').value.trim();
+            const timestamp = new Date().toLocaleString();
+
+            const templateParams = {
+                name: name,
+                full_name: name,
+                from_name: name,
+                user_name: name,
+                email: email,
+                user_email: email,
+                reply_email: email,
+                contact_email: email,
+                from_email: email,
+                phone: phone,
+                phone_number: phone,
+                contact_phone: phone,
+                subject: subject,
+                message: message,
+                message_html: message.replace(/\n/g, '<br>'),
+                message_plain: message,
+                timestamp: timestamp,
+                time: timestamp,
+                source: 'contact_form'
+            };
+
+            if (EMAILJS_PUBLIC_KEY !== "YOUR_PUBLIC_KEY") {
+                emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams)
+                    .then(() => {
+                        statusDiv.innerHTML = '<div class="bg-green-500/10 border border-green-500/30 p-3 rounded-xl text-green-400 text-sm">✓ Message delivered successfully. A representative will respond within 24 hours.</div>';
+                        contactForm.reset();
+                        setTimeout(() => statusDiv.classList.add('hidden'), 5000);
+                    }, (error) => {
+                        console.error('EmailJS error:', error);
+                        statusDiv.innerHTML = '<div class="bg-red-950/40 border border-red-900/40 p-3 rounded-xl text-red-300 text-sm">⚠️ EmailJS error. Please check your template field names and service settings.</div>';
+                    });
+            } else {
+                setTimeout(() => {
+                    statusDiv.innerHTML = '<div class="bg-green-500/10 border border-green-500/30 p-3 rounded-xl text-green-400 text-sm">✓ Message delivered successfully. A representative will respond within 24 hours.</div>';
+                    contactForm.reset();
+                    setTimeout(() => statusDiv.classList.add('hidden'), 5000);
+                }, 1500);
+            }
+        });
+    </script>
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (!menu) return;
+            menu.classList.toggle('hidden');
+        }
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (!menu) return;
+            menu.classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

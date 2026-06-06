@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms of Service | FX DEBONAIR</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'], syne: ['Syne', 'sans-serif'] },
+                    colors: { brand: { purple: '#B99D3A', gold: '#B99D3A', darkPurple: '#1A1A1A', dark: '#0E0E0E', darker: '#050505', accent: '#E4C76A', indigo: '#D4B56C' } }
+                }
+            }
+        }
+    </script>
+    <style>
+                        .glass-nav {
+            background: rgba(18,18,18,0.92);
+            backdrop-filter: blur(24px);
+            border-bottom: 1px solid rgba(212,181,104,0.18);
+        }
+        .logo-badge {
+            background: linear-gradient(135deg, rgba(189,155,62,0.95), rgba(229,196,106,0.92));
+            box-shadow: 0 18px 38px rgba(229,196,106,0.18);
+            width: 3rem;
+            height: 3rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 1rem;
+        }
+        .brand-logo {
+            display: block;
+            font-family: 'Playfair Display', 'Syne', 'Plus Jakarta Sans', sans-serif;
+            letter-spacing: 0.12em;
+            font-size: 1rem;
+            line-height: 1.05;
+        }
+        .brand-image {
+            height: 3rem;
+            width: 3rem;
+            border-radius: 1rem;
+            object-fit: cover;
+            display: inline-block;
+        }
+        .brand-tagline {
+            display: block;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.67rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #E4C76A;
+            margin-top: 0.12rem;
+        }
+        .glass-card { background: rgba(20,8,39,0.35); backdrop-filter: blur(16px); border: 1px solid rgba(139,92,246,0.08); transition: all 0.3s ease; }
+        .glass-card:hover { border-color: rgba(192,132,252,0.4); transform: translateY(-2px); }
+        .grid-bg { background-image: linear-gradient(rgba(139,92,246,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(139,92,246,0.02) 1px, transparent 1px); background-size: 55px 55px; }
+    </style>
+</head>
+<body class="bg-brand-darker text-gray-200 font-sans antialiased">
+
+    <nav class="fixed top-0 left-0 w-full z-50 glass-nav py-5">
+        <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3">
+                    <img src="logo.png" alt="FX DEBONAIR logo" class="h-12 w-12 rounded-2xl object-cover border border-white/10 shadow-lg" />
+                    <div class="leading-tight">
+                        <span class="brand-logo">FX DEBONAIR</span>
+                        <span class="brand-tagline">The Gentleman of Wall Street</span>
+                    </div>
+                </a>
+            <div class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                <a href="index.html" class="text-gray-400 hover:text-white transition">Home</a>
+                <a href="services.html" class="text-gray-400 hover:text-white transition">Services</a>
+                <a href="about.html" class="text-gray-400 hover:text-white transition">About</a>
+                <a href="contact.html" class="text-gray-400 hover:text-white transition">Contact</a>
+            </div>
+            <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-gray-400 hover:text-white focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-brand-dark/95 backdrop-blur-xl border-b border-slate-950/40 py-6 px-6 flex flex-col space-y-4 shadow-2xl">
+            <a href="index.html" onclick="toggleMobileMenu()" class="text-gray-300 hover:text-white py-2 border-b border-slate-950/10">Home</a>
+            <a href="services.html" onclick="toggleMobileMenu()" class="text-gray-300 hover:text-white py-2 border-b border-slate-950/10">Services</a>
+            <a href="about.html" onclick="toggleMobileMenu()" class="text-gray-300 hover:text-white py-2 border-b border-slate-950/10">About</a>
+            <a href="contact.html" onclick="toggleMobileMenu()" class="text-gray-300 hover:text-white py-2 border-b border-slate-950/10">Contact</a>
+        </div>
+    </nav>
+
+    <section class="pt-32 pb-16 grid-bg">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h1 class="text-5xl md:text-6xl font-black font-syne text-white mb-4">Terms of Service</h1>
+            <p class="text-gray-400 text-lg">Effective: May 2026</p>
+        </div>
+    </section>
+
+    <section class="py-16">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="glass-card p-8 md:p-12 rounded-3xl space-y-8">
+                <div>
+                    <h2 class="text-2xl font-bold font-syne text-white mb-4">1. Acceptance of Terms</h2>
+                    <p class="text-gray-400 leading-relaxed">By accessing or using the FX DEBONAIR website, products, services, Telegram community, or any associated content (collectively, the "Service"), you agree to be bound by these Terms of Service. If you do not agree, please do not use the Service.</p>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold font-syne text-white mb-4">2. Eligibility</h2>
+                    <p class="text-gray-400 leading-relaxed">You must be at least 18 years old to use our Service. By using the Service, you represent and warrant that you are of legal age and have the capacity to enter into a binding agreement.</p>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold font-syne text-white mb-4">3. Accounts & Subscriptions</h2>
+                    <p class="text-gray-400 leading-relaxed">To access certain features, you may need to create an account. You are responsible for maintaining the confidentiality of your login credentials and for all activities that occur under your account. Subscriptions are billed in advance and are non-refundable except as required by law.</p>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold font-syne text-white mb-4">4. Payment & Fees</h2>
+                    <p class="text-gray-400 leading-relaxed">Fees for our services are displayed on our website. We reserve the right to change fees at any time with notice. All payments are processed via third‑party gateways, and you agree to abide by their terms.</p>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold font-syne text-white mb-4">5. User Conduct</h2>
+                    <p class="text-gray-400 leading-relaxed">You agree not to: (a) use the Service for any illegal purpose; (b) harass, abuse, or threaten others; (c) impersonate any person or entity; (d) interfere with the security or operation of the Service; (e) share trading signals or proprietary content without permission.</p>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold font-syne text-white mb-4">6. Intellectual Property</h2>
+                    <p class="text-gray-400 leading-relaxed">All content, including but not limited to courses, signals, chart analysis, videos, and logos, is the exclusive property of FX DEBONAIR and is protected by copyright and other intellectual property laws. You may not reproduce, distribute, or create derivative works without written consent.</p>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold font-syne text-white mb-4">7. Termination</h2>
+                    <p class="text-gray-400 leading-relaxed">We reserve the right to suspend or terminate your account at our sole discretion, without notice, for conduct that violates these Terms or is harmful to other users or our business.</p>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold font-syne text-white mb-4">8. Limitation of Liability</h2>
+                    <p class="text-gray-400 leading-relaxed">To the maximum extent permitted by law, FX DEBONAIR shall not be liable for any indirect, incidental, or consequential damages arising from your use of the Service, even if advised of the possibility.</p>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold font-syne text-white mb-4">9. Governing Law</h2>
+                    <p class="text-gray-400 leading-relaxed">These Terms shall be governed by and construed in accordance with the laws of the State of New York, without regard to its conflict of law provisions.</p>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold font-syne text-white mb-4">10. Changes to Terms</h2>
+                    <p class="text-gray-400 leading-relaxed">We may update these Terms from time to time. Continued use of the Service after any changes constitutes acceptance of the new Terms. It is your responsibility to review this page periodically.</p>
+                </div>
+                <div class="border-t border-slate-950/30 pt-6">
+                    <p class="text-gray-500 text-sm">For any questions regarding these Terms, please contact us at <a href="mailto:legal@fxdebonair.com" class="text-brand-gold hover:underline">legal@fxdebonair.com</a>.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-950 border-t border-slate-950/10 pt-16 pb-12 mt-12">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 mb-12">
+                <div class="md:col-span-5 space-y-4"><span class="font-syne font-extrabold tracking-wider text-xl text-white">FX DEBONAIR</span><p class="text-gray-500 text-sm">A proprietary trading community built for serious market participants.</p></div>
+                <div class="md:col-span-3 space-y-3"><h4 class="text-sm font-bold text-white uppercase tracking-wider font-syne">Legal</h4><ul class="space-y-2 text-sm text-gray-500"><li><a href="risk-disclosure.html" class="hover:text-brand-gold">Risk Disclosure</a></li><li><a href="terms-of-service.html" class="hover:text-brand-gold">Terms of Service</a></li><li><a href="privacy-policy.html" class="hover:text-brand-gold">Privacy Policy</a></li></ul></div>
+                <div class="md:col-span-2 space-y-3"><h4 class="text-sm font-bold text-white uppercase tracking-wider font-syne">Quick Links</h4><ul class="space-y-2 text-sm text-gray-500"><li><a href="index.html" class="hover:text-brand-gold">Home</a></li><li><a href="services.html" class="hover:text-brand-gold">Services</a></li><li><a href="about.html" class="hover:text-brand-gold">About</a></li><li><a href="contact.html" class="hover:text-brand-gold">Contact</a></li></ul></div>
+                                                <div class="md:col-span-4 space-y-3">
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider font-syne">Contact</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="mailto:fxdebonair@gmail.com" class="hover:text-brand-gold transition">fxdebonair@gmail.com</a></li>
+                        <li><a href="mailto:fxdebonairtechsupport@gmail.com" class="hover:text-brand-gold transition">fxdebonairtechsupport@gmail.com</a></li>
+                        <li><a href="tel:+2349068833718" class="hover:text-brand-gold transition">+234-906-883-3718</a></li>
+                        <li class="text-gray-500 text-xs uppercase tracking-widest">Global Services</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-slate-950/15 pt-8 text-center text-[10px] text-gray-600">© 2024 FX DEBONAIR$. All Rights Reserved.</div>
+        </div>
+    </footer>
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (!menu) return;
+            menu.classList.toggle('hidden');
+        }
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (!menu) return;
+            menu.classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
